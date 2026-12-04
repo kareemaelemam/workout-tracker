@@ -1,0 +1,188 @@
+/* =========================================================
+   style.css - Reps&Habits
+   Colors are CSS variables on :root. Adding the class
+   "dark_mode" to <body> (done by app.js) swaps them all,
+   so the whole site changes theme with one toggle.
+   ========================================================= */
+
+:root {
+  --bg: #f5f3ed;
+  --header-bg: #141414;
+  --header-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #dcd8cc;
+  --text: #1c1c1c;
+  --muted: #6b6b6b;
+  --link: #c93a1a;
+  --accent: #ff4c29;
+  --accent-text: #141414;
+  --danger: #c0262b;
+  --success-bg: #e3f4e6;
+  --success-text: #1d5a2a;
+  --error-bg: #fbe4e4;
+  --error-text: #8e1c1c;
+}
+
+body.dark_mode {
+  --bg: #0f0f10;
+  --header-bg: #000000;
+  --card-bg: #1a1a1b;
+  --card-border: #2e2e30;
+  --text: #f1efe9;
+  --muted: #a5a29a;
+  --link: #ff8b60;
+  --success-bg: #14301b;
+  --success-text: #9be3ac;
+  --error-bg: #3a1618;
+  --error-text: #ffb4b4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { color: var(--link); }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 3px solid var(--accent);
+}
+.logo { margin: 0; font-size: 1.6rem; }
+.logo span { color: var(--accent); }
+.header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.who { font-size: 0.95rem; }
+
+#theme-toggle {
+  background: transparent;
+  color: var(--header-text);
+  border: 1px solid #555;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+#theme-toggle:hover { border-color: var(--accent); }
+
+/* ---------- Two-column layout (flexbox) ---------- */
+.page-layout { display: flex; min-height: calc(100vh - 70px); }
+
+.side-nav {
+  width: 210px;
+  flex-shrink: 0;
+  background: var(--card-bg);
+  border-right: 1px solid var(--card-border);
+  padding: 1.25rem 0.75rem;
+}
+.side-nav ul { list-style: none; margin: 0; padding: 0; }
+.side-nav a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+}
+.side-nav a:hover { background: var(--bg); }
+.side-nav a.active { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+
+.content { flex: 1; padding: 1.75rem 2rem; max-width: 980px; }
+.content h2 { margin-top: 0; }
+
+/* ---------- Components ---------- */
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--card-border); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.small { padding: 0.3rem 0.7rem; font-size: 0.82rem; }
+
+.card, .feature-card, .stat {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.feature-card h3 { margin-top: 0; color: var(--accent); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.stat { display: flex; flex-direction: column; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.stat-num { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+
+.flash { padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
+.flash.success { background: var(--success-bg); color: var(--success-text); }
+.flash.error { background: var(--error-bg); color: var(--error-text); }
+
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+/* ---------- Forms ---------- */
+form label { display: block; font-size: 0.9rem; font-weight: 600; }
+form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+form input:focus { outline: 2px solid var(--accent); }
+.form-grid { display: grid; gap: 0.9rem; max-width: 520px; }
+.form-grid.narrow { max-width: 380px; }
+.form-inline { display: grid; grid-template-columns: 2fr 1fr auto; gap: 0.9rem; align-items: end; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem; }
+th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.actions { white-space: nowrap; }
+td.actions form { display: inline; }
+td.actions form input { display: inline; }
+
+/* ---------- Mobile: stack nav above content ---------- */
+@media (max-width: 700px) {
+  .page-layout { flex-direction: column; }
+  .side-nav { width: 100%; border-right: none; border-bottom: 1px solid var(--card-border); }
+  .side-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .content { padding: 1.25rem 1rem; }
+  .form-inline { grid-template-columns: 1fr; }
+  table { font-size: 0.85rem; }
+}

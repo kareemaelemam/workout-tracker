@@ -1,14 +1,13 @@
 {
-  "name": "login-registration-assignment",
+  "name": "reps-and-habits",
   "version": "1.0.0",
-  "description": "Login and Registration page assignment for the Reps&Habits final project",
+  "description": "Reps&Habits - workout and habit tracker with login, sessions, and CRUD (final project)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cookie-parser": "^1.4.6",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "express-session": "^1.18.0",
